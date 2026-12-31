@@ -3345,7 +3345,7 @@ function metrics(){
   const ph=activeDiscs().reduce((a,k)=>a+((S.phd&&S.phd[k])||0),0);
   const eqv=ug+ms*1.5+ph*2,full=ug+ms+ph,tTotal=S.teachers.length+S.adjunct*0.5;
   const rows=[
-    {k:"生师比",v:eqv/tTotal,ok:20,limit:23,dir:"max",unit:"",maxScale:30},
+    {k:"生师比",v:eqv/tTotal,ok:20,limit:25,dir:"max",unit:"",maxScale:30},
     {k:"研究生学位教师占比",v:S.teachers.filter(t=>t.degree>=1).length/S.teachers.length*100,ok:30,limit:10,dir:"min",unit:"%",maxScale:100},
     {k:"生均教学行政用房",v:S.area/full,ok:16,limit:9,dir:"min",unit:"㎡/生",maxScale:28},
     {k:"生均图书",v:S.books/eqv,ok:80,limit:40,dir:"min",unit:"册/生",maxScale:150},
@@ -6137,7 +6137,7 @@ function render(){
   const pills=[
     {k:(S.debt||0)>0?"经费·欠款":"经费",ic:"funds",v:(S.debt||0)>0?("欠"+fmt(S.debt,0)+"万"):(fmt(S.funds,0)+"万"),sub:"",c:(S.debt||0)>0?"bad":"",kpi:"funds",go:"home:finance"},
     {k:"折合生",ic:"stu",v:m.eqv,sub:"",c:"",kpi:"stu",go:"teach"},
-    {k:"生师比",ic:"ratio",v:fmt(m.tss,1),sub:"",c:m.tss>23?"bad":(m.tss>20?"warn":""),kpi:"ratio",go:"home:overview"},
+    {k:"生师比",ic:"ratio",v:fmt(m.tss,1),sub:"",c:m.tss>25?"bad":(m.tss>20?"warn":""),kpi:"ratio",go:"home:overview"},
     hireSeason
       ?{k:"招聘名额",ic:"quota",v:S.hireQuota,sub:"6月引进",c:"hi",kpi:"output",go:"modal:hire"}
       :{k:"学科均分",ic:"spark",v:fmt(avgDisc,1),sub:natGrantMeta().short+natN,c:"",kpi:"output",go:"research:disc"}
