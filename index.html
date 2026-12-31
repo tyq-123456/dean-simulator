@@ -2127,7 +2127,7 @@ const TRAIN_COST=100;       // 教师专项培养费用（万元）
 const TRAIN_MONTHS=36;      // 论文产速加速持续 3 年（36 个月）
 const TRAIN_MAX_COUNT=2;    // 每位教师最多培养 2 次
 const TRAIN_RES_ADD=5;      // 立即提升 5 点科研值（上限 99）
-const TRAIN_TEACH_ADD=2;    // 同步提升 2 点教学分（上限 98）
+const TRAIN_TEACH_ADD=5;    // 同步提升 5 点教学分（上限 98）
 const TRAIN_PAPER_MUL=1.60; // 3 年内个人论文产速 ×1.60（+60%）
 const PHD_SPONSOR_COST=35;  // 定向委培读博经费（万元/人 · 不占招聘名额）
 const PHD_SPONSOR_MONTHS=36;// 定向委培读博学制 3 年（36 个月）
@@ -3605,7 +3605,6 @@ function bldStatusTxt(id){
 function degreeChecks(k,level){
   const ts=disTeachers(k),fs=FIELDS.filter(f=>f.dis===k),d=S.degrees[k],m=metrics(),meta=DISC_META[k]||DISC_META.D2;
   const phdRatio=ts.length?ts.filter(t=>t.degree===2).length/ts.length*100:0;
-  const profRatio=ts.length?ts.filter(t=>t.title===2).length/ts.length*100:0;
   const projs=S.projects.filter(p=>p.dis===k&&p.level>=2).length;
   const inv=fs.reduce((a,f)=>a+((S.fieldState[f.id]&&S.fieldState[f.id].invest)||0),0);
   const mainBld=BUILDINGS.find(b=>b.id===meta.mainLab),specBld=BUILDINGS.find(b=>b.id===meta.specLab);
@@ -3635,7 +3634,6 @@ function degreeChecks(k,level){
     C.push({t:"本学科专任教师规模",req:"≥ 40 人",val:ts.length+" 人",ok:ts.length>=40});
     C.push({t:"主干方向团队（每方向 ≥"+minEach+" 人）",req:"≥ "+needDirs+" 个",val:okDirs+" 个",ok:okDirs>=needDirs});
     C.push({t:"专任教师博士学位占比",req:"≥ 70%",val:fmt(phdRatio,0)+"%",ok:phdRatio>=70});
-    C.push({t:"正高级职称占比",req:"≥ 1/3",val:fmt(profRatio,0)+"%",ok:profRatio>=33.3});
     C.push({t:"在研省部级及以上科研项目",req:"≥ 6 项",val:projs+" 项",ok:projs>=6});
     C.push({t:"学科实力分",req:"≥ 48（超 B- 档）",val:fmt(sc,1),ok:sc>=48});
     C.push({t:"学科平台专项投入（科研平台培育）",req:"≥ 150 万",val:fmt(inv,0)+" 万",ok:inv>=150});
