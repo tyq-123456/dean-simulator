@@ -3345,7 +3345,7 @@ function metrics(){
   const ph=activeDiscs().reduce((a,k)=>a+((S.phd&&S.phd[k])||0),0);
   const eqv=ug+ms*1.5+ph*2,full=ug+ms+ph,tTotal=S.teachers.length+S.adjunct*0.5;
   const rows=[
-    {k:"生师比",v:eqv/tTotal,ok:20,limit:28,dir:"max",unit:"",maxScale:34},
+    {k:"生师比",v:eqv/tTotal,ok:25,limit:28,dir:"max",unit:"",maxScale:34},
     {k:"研究生学位教师占比",v:S.teachers.filter(t=>t.degree>=1).length/S.teachers.length*100,ok:30,limit:10,dir:"min",unit:"%",maxScale:100},
     {k:"生均教学行政用房",v:S.area/full,ok:16,limit:9,dir:"min",unit:"㎡/生",maxScale:28},
     {k:"生均图书",v:S.books/eqv,ok:80,limit:40,dir:"min",unit:"册/生",maxScale:150},
@@ -6137,7 +6137,7 @@ function render(){
   const pills=[
     {k:(S.debt||0)>0?"经费·欠款":"经费",ic:"funds",v:(S.debt||0)>0?("欠"+fmt(S.debt,0)+"万"):(fmt(S.funds,0)+"万"),sub:"",c:(S.debt||0)>0?"bad":"",kpi:"funds",go:"home:finance"},
     {k:"折合生",ic:"stu",v:m.eqv,sub:"",c:"",kpi:"stu",go:"teach"},
-    {k:"生师比",ic:"ratio",v:fmt(m.tss,1),sub:"",c:m.tss>28?"bad":(m.tss>20?"warn":""),kpi:"ratio",go:"home:overview"},
+    {k:"生师比",ic:"ratio",v:fmt(m.tss,1),sub:"",c:m.tss>28?"bad":(m.tss>25?"warn":""),kpi:"ratio",go:"home:overview"},
     hireSeason
       ?{k:"招聘名额",ic:"quota",v:S.hireQuota,sub:"6月引进",c:"hi",kpi:"output",go:"modal:hire"}
       :{k:"学科均分",ic:"spark",v:fmt(avgDisc,1),sub:natGrantMeta().short+natN,c:"",kpi:"output",go:"research:disc"}
@@ -6873,7 +6873,7 @@ function openConditionsModal(){
     }else if(idx===0){ // 生师比
       const needT=Math.max(0,Math.ceil(m.eqv/r.ok-m.tTotal));
       gapTxt=r.pass
-        ?`折合生 ${m.eqv} / 折合教师 ${fmt(m.tTotal,1)} = <b>${fmt(r.v,2)}</b>（已满足 ≤20）`
+        ?`折合生 ${m.eqv} / 折合教师 ${fmt(m.tTotal,1)} = <b>${fmt(r.v,2)}</b>（已满足 ≤${r.ok}）`
         :`折合生 ${m.eqv} / 折合教师 ${fmt(m.tTotal,1)} = <b>${fmt(r.v,2)}</b>，约需新增专任教师 <b style="color:var(--red)">${needT} 人</b> 或控制招生规模`;
       howTxt=`<b>解决方式</b>：① 每年 6 月通过「年度青年博士引进」弹窗满额引进青年博士（扩充学科还可额外获得专项名额）；② 6 月本科招生选「缩招提质（85%）」、4 月硕博招生选「稳健/缩减」降低折合生增速。`;
       if(!r.pass){
